@@ -50,7 +50,7 @@ func TestCount(t *testing.T) {
 			wantRemaining: "123123",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        Count(Token[string]("abc"), 2),
 			input:         "",
 			wantErr:       true,
@@ -107,7 +107,7 @@ func TestMany0(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "###",
 			args: args{
 				p: Many0(Char[string]('#')),
@@ -127,7 +127,7 @@ func TestMany0(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:  "empty input should succeed",
+			name:  caseEmptyInputSucceeds,
 			input: "",
 			args: args{
 				p: Many0(Char[string]('#')),
@@ -199,7 +199,7 @@ func TestMany1(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "###",
 			args: args{
 				p: Many1(Char[string]('#')),
@@ -239,7 +239,7 @@ func TestMany1(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: Many1(Char[string]('#')),
@@ -311,7 +311,7 @@ func TestSeparatedList0(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "abc,abc,abc",
 			args: args{
 				p: SeparatedList0(Token[string]("abc"), Char[string](',')),
@@ -351,7 +351,7 @@ func TestSeparatedList0(t *testing.T) {
 			wantRemaining: "def,abc",
 		},
 		{
-			name:  "empty input should succeed",
+			name:  caseEmptyInputSucceeds,
 			input: "",
 			args: args{
 				p: SeparatedList0(Token[string]("abc"), Char[string](',')),
@@ -429,7 +429,7 @@ func TestSeparatedList1(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "abc,abc,abc",
 			args: args{
 				p: SeparatedList1(Token[string]("abc"), Char[string](',')),
@@ -469,7 +469,7 @@ func TestSeparatedList1(t *testing.T) {
 			wantRemaining: "def,abc",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: SeparatedList1(Token[string]("abc"), Char[string](',')),

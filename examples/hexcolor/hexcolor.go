@@ -49,7 +49,7 @@ func HexColorComponent() gomme.Parser[string, uint8] {
 
 // fromHex converts a two digits hexadecimal number to its decimal value.
 func fromHex(input string) (uint8, error) {
-	res, err := strconv.ParseInt(input, 16, 16)
+	res, err := strconv.ParseUint(input, 16, 8)
 	if err != nil {
 		return 0, err
 	}

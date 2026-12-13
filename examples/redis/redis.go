@@ -13,7 +13,7 @@ import (
 	"github.com/oleiade/gomme"
 )
 
-// ParseRESPMESSAGE parses a Redis' [RESP protocol] message.
+// ParseRESPMessage parses a Redis' [RESP protocol] message.
 //
 // [RESP protocol]: https://redis.io/docs/reference/protocol-spec/
 func ParseRESPMessage(input string) (RESPMessage, error) {

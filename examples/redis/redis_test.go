@@ -1,14 +1,14 @@
 package redis
 
 import (
+	"crypto/rand"
+	"encoding/binary"
 	"errors"
 	"fmt"
-	"math/rand"
 	"reflect"
 	"strconv"
 	"strings"
 	"testing"
-	"time"
 )
 
 func TestParseRESPMessage(t *testing.T) {
@@ -407,29 +407,38 @@ func TestParseRESPMessage(t *testing.T) {
 	}
 }
 
+// Message kinds used to name the BenchmarkParseMessage cases.
+const (
+	kindSimpleString = "simple_string"
+	kindErrorString  = "error_string"
+	kindInteger      = "integer"
+	kindBulkString   = "bulk_string"
+	kindArray        = "array"
+)
+
 func BenchmarkParseMessage(b *testing.B) {
-	var benchmarks = []struct {
+	benchmarks := []struct {
 		kind string
 		data string
 		size string
 	}{
-		{"simple_string", "+OK\r\n", "2"},
-		{"simple_string", simpleStringProducer(128 * Byte), "128b"},
-		{"simple_string", simpleStringProducer(1 * KiloBytes), "1kb"},
-		{"simple_string", simpleStringProducer(1 * MegaBytes), "1mb"},
-		{"error_string", "-Error\r\n", "5"},
-		{"error_string", errorStringProducer(128 * Byte), "128b"},
-		{"error_string", errorStringProducer(1 * KiloBytes), "1kb"},
-		{"integer", ":1\r\n", "1"},
-		{"integer", ":9,223,372,036,854,775,807\r\n", "biggest integer"},
-		{"integer", ":-9223372036854775808\r\n", "smallest integer"},
-		{"bulk_string", bulkStringProducer(128 * Byte), "128b"},
-		{"bulk_string", bulkStringProducer(1 * KiloBytes), "1kb"},
-		{"bulk_string", bulkStringProducer(1 * MegaBytes), "1mb"},
-		{"bulk_string", bulkStringProducer(512 * MegaBytes), "512mb"},
-		{"array", arrayProducer(10000, 128*Byte), "10000 * 128b"},
-		{"array", arrayProducer(1000, 1*KiloBytes), "1000 * 1kb"},
-		{"array", arrayProducer(100, 1*MegaBytes), "100 * 1mb"},
+		{kindSimpleString, "+OK\r\n", "2"},
+		{kindSimpleString, simpleStringProducer(128 * Byte), "128b"},
+		{kindSimpleString, simpleStringProducer(1 * KiloBytes), "1kb"},
+		{kindSimpleString, simpleStringProducer(1 * MegaBytes), "1mb"},
+		{kindErrorString, "-Error\r\n", "5"},
+		{kindErrorString, errorStringProducer(128 * Byte), "128b"},
+		{kindErrorString, errorStringProducer(1 * KiloBytes), "1kb"},
+		{kindInteger, ":1\r\n", "1"},
+		{kindInteger, ":9,223,372,036,854,775,807\r\n", "biggest integer"},
+		{kindInteger, ":-9223372036854775808\r\n", "smallest integer"},
+		{kindBulkString, bulkStringProducer(128 * Byte), "128b"},
+		{kindBulkString, bulkStringProducer(1 * KiloBytes), "1kb"},
+		{kindBulkString, bulkStringProducer(1 * MegaBytes), "1mb"},
+		{kindBulkString, bulkStringProducer(512 * MegaBytes), "512mb"},
+		{kindArray, arrayProducer(10000, 128*Byte), "10000 * 128b"},
+		{kindArray, arrayProducer(1000, 1*KiloBytes), "1000 * 1kb"},
+		{kindArray, arrayProducer(100, 1*MegaBytes), "100 * 1mb"},
 	}
 
 	for _, tt := range benchmarks {
@@ -528,7 +537,7 @@ func arrayProducer(arraySize, messageSize int) string {
 		case 2:
 			messages = append(messages, bulkStringProducer(messageSize))
 		case 3:
-			messages = append(messages, strconv.Itoa(rand.Int()))
+			messages = append(messages, strconv.FormatUint(uint64(randomUint32()), 10))
 		}
 	}
 
@@ -542,16 +551,28 @@ func arrayProducer(arraySize, messageSize int) string {
 	)
 }
 
-var seededRand *rand.Rand = rand.New(
-	rand.NewSource(time.Now().UnixNano()))
+// randomBytes returns n bytes from crypto/rand.
+func randomBytes(n int) []byte {
+	b := make([]byte, n)
+	if _, err := rand.Read(b); err != nil {
+		panic(err)
+	}
+
+	return b
+}
+
+// randomUint32 returns a random uint32.
+func randomUint32() uint32 {
+	return binary.BigEndian.Uint32(randomBytes(4))
+}
 
 const alnumCharset = "abcdefghijklmnopqrstuvwxyz" +
 	"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 func stringWithinCharset(length int, charset string) string {
-	b := make([]byte, length)
+	b := randomBytes(length)
 	for i := range b {
-		b[i] = charset[seededRand.Intn(len(charset))]
+		b[i] = charset[int(b[i])%len(charset)]
 	}
 	return string(b)
 }

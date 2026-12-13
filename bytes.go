@@ -64,14 +64,14 @@ func TakeWhileMN[Input Bytes](atLeast, atMost uint, predicate func(rune) bool) P
 		}
 
 		lastValidPos := 0
-		for idx := 0; idx < len(input); idx++ {
-			if uint(idx) == atMost {
+		for idx := uint(0); idx < uint(len(input)); idx++ {
+			if idx == atMost {
 				break
 			}
 
 			matched := predicate(rune(input[idx]))
 			if !matched {
-				if uint(idx) < atLeast {
+				if idx < atLeast {
 					return Failure[Input, Input](NewError(input, "TakeWhileMN"), input)
 				}
 
