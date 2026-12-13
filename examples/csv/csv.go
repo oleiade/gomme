@@ -1,7 +1,7 @@
 // Package csv implements a parser for CSV files.
 //
 // It is a simple, incomplete, example of how to use the gomme
-// parser combinator library to build a parser targetting the
+// parser combinator library to build a parser targeting the
 // format described in [RFC4180].
 //
 // [RFC4180]: https://tools.ietf.org/html/rfc4180

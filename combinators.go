@@ -43,7 +43,10 @@ func Failure[Input Bytes, Output any](err *Error[Input], input Input) Result[Out
 }
 
 // Map applies a function to the result of a parser.
-func Map[Input Bytes, ParserOutput any, MapperOutput any](parse Parser[Input, ParserOutput], fn func(ParserOutput) (MapperOutput, error)) Parser[Input, MapperOutput] {
+func Map[Input Bytes, ParserOutput any, MapperOutput any](
+	parse Parser[Input, ParserOutput],
+	fn func(ParserOutput) (MapperOutput, error),
+) Parser[Input, MapperOutput] {
 	return func(input Input) Result[MapperOutput, Input] {
 		res := parse(input)
 		if res.Err != nil {

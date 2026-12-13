@@ -1,5 +1,7 @@
 package gomme
 
+import "math"
+
 // Count runs the provided parser `count` times.
 //
 // If the provided parser cannot be successfully applied `count` times, the operation
@@ -10,9 +12,14 @@ func Count[Input Bytes, Output any](parse Parser[Input, Output], count uint) Par
 			return Failure[Input, []Output](NewError(input, "Count"), input)
 		}
 
-		outputs := make([]Output, 0, int(count))
+		capacity := 0
+		if count <= math.MaxInt {
+			capacity = int(count)
+		}
+
+		outputs := make([]Output, 0, capacity)
 		remaining := input
-		for i := 0; uint(i) < count; i++ {
+		for i := uint(0); i < count; i++ {
 			result := parse(remaining)
 			if result.Err != nil {
 				return Failure[Input, []Output](result.Err, input)

@@ -1,14 +1,14 @@
 package redis
 
 import (
+	"crypto/rand"
+	"encoding/binary"
 	"errors"
 	"fmt"
-	"math/rand"
 	"reflect"
 	"strconv"
 	"strings"
 	"testing"
-	"time"
 )
 
 func TestParseRESPMessage(t *testing.T) {
@@ -408,7 +408,7 @@ func TestParseRESPMessage(t *testing.T) {
 }
 
 func BenchmarkParseMessage(b *testing.B) {
-	var benchmarks = []struct {
+	benchmarks := []struct {
 		kind string
 		data string
 		size string
@@ -528,7 +528,7 @@ func arrayProducer(arraySize, messageSize int) string {
 		case 2:
 			messages = append(messages, bulkStringProducer(messageSize))
 		case 3:
-			messages = append(messages, strconv.Itoa(rand.Int()))
+			messages = append(messages, strconv.FormatUint(uint64(randomUint32()), 10))
 		}
 	}
 
@@ -542,16 +542,28 @@ func arrayProducer(arraySize, messageSize int) string {
 	)
 }
 
-var seededRand *rand.Rand = rand.New(
-	rand.NewSource(time.Now().UnixNano()))
+// randomBytes returns n bytes from crypto/rand.
+func randomBytes(n int) []byte {
+	b := make([]byte, n)
+	if _, err := rand.Read(b); err != nil {
+		panic(err)
+	}
+
+	return b
+}
+
+// randomUint32 returns a random uint32.
+func randomUint32() uint32 {
+	return binary.BigEndian.Uint32(randomBytes(4))
+}
 
 const alnumCharset = "abcdefghijklmnopqrstuvwxyz" +
 	"ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
 func stringWithinCharset(length int, charset string) string {
-	b := make([]byte, length)
+	b := randomBytes(length)
 	for i := range b {
-		b[i] = charset[seededRand.Intn(len(charset))]
+		b[i] = charset[int(b[i])%len(charset)]
 	}
 	return string(b)
 }
