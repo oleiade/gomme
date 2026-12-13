@@ -21,7 +21,7 @@ func TestDelimited(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "+1\r\n",
 			args: args{
 				p: Delimited(Char[string]('+'), Digit1[string](), CRLF[string]()),
@@ -61,7 +61,7 @@ func TestDelimited(t *testing.T) {
 			wantRemaining: "+1",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: Delimited(Char[string]('+'), Digit1[string](), CRLF[string]()),
@@ -210,7 +210,7 @@ func TestPreceded(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "+123",
 			args: args{
 				p: Preceded(Char[string]('+'), Digit1[string]()),
@@ -240,7 +240,7 @@ func TestPreceded(t *testing.T) {
 			wantRemaining: "+",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: Preceded(Char[string]('+'), Digit1[string]()),
@@ -490,7 +490,7 @@ func TestSequence(t *testing.T) {
 			wantRemaining: "12",
 		},
 		{
-			name:  "empty input should succeed",
+			name:  caseEmptyInputSucceeds,
 			input: "",
 			args: args{
 				p: Sequence(Digit1[string](), Digit1[string](), Digit1[string]()),
@@ -548,7 +548,7 @@ func TestTerminated(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "1+23",
 			args: args{
 				p: Terminated(Digit1[string](), Char[string]('+')),
@@ -578,7 +578,7 @@ func TestTerminated(t *testing.T) {
 			wantRemaining: "+",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: Terminated(Digit1[string](), Char[string]('+')),

@@ -26,7 +26,7 @@ func TestMap(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "1abc\r\n",
 			args: args{
 				Map(Pair(Digit1[string](), TakeUntil(CRLF[string]())), func(p PairContainer[string, string]) (TestStruct, error) {
@@ -74,7 +74,7 @@ func TestMap(t *testing.T) {
 			wantRemaining: "1abc\r\n",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				Map(Pair(Digit1[string](), TakeUntil(CRLF[string]())), func(p PairContainer[string, string]) (TestStruct, error) {
@@ -150,7 +150,7 @@ func TestOptional(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "\r\n123",
 			args: args{
 				p: Optional(CRLF[string]()),
@@ -170,7 +170,7 @@ func TestOptional(t *testing.T) {
 			wantRemaining: "123",
 		},
 		{
-			name:  "empty input should succeed",
+			name:  caseEmptyInputSucceeds,
 			input: "",
 			args: args{
 				p: Optional(CRLF[string]()),
@@ -226,7 +226,7 @@ func TestPeek(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "abcd;",
 			args: args{
 				p: Peek(Alpha1[string]()),
@@ -292,7 +292,7 @@ func TestRecognize(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "123abc",
 			args: args{
 				p: Recognize(Pair(Digit1[string](), Alpha1[string]())),
@@ -322,7 +322,7 @@ func TestRecognize(t *testing.T) {
 			wantRemaining: "123",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: Recognize(Pair(Digit1[string](), Alpha1[string]())),
@@ -378,7 +378,7 @@ func TestAssign(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "abcd",
 			args: args{
 				p: Assign(1234, Alpha1[string]()),

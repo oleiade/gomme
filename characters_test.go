@@ -40,7 +40,7 @@ func TestChar(t *testing.T) {
 			wantRemaining: "123",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        Char[string]('a'),
 			input:         "",
 			wantErr:       true,
@@ -182,7 +182,7 @@ func TestAlpha0(t *testing.T) {
 			wantRemaining: "123",
 		},
 		{
-			name:          "parsing an empty input should succeed",
+			name:          caseParsingAnEmptyInputSucceeds,
 			parser:        Alpha0[string](),
 			input:         "",
 			wantErr:       false,
@@ -265,7 +265,7 @@ func TestAlpha1(t *testing.T) {
 			wantRemaining: "123",
 		},
 		{
-			name:          "parsing an empty input should fail",
+			name:          caseParsingAnEmptyInputFails,
 			parser:        Alpha1[string](),
 			input:         "",
 			wantErr:       true,
@@ -348,7 +348,7 @@ func TestDigit0(t *testing.T) {
 			wantRemaining: "",
 		},
 		{
-			name:          "parsing digit chars until terminating char should succeed",
+			name:          caseDigitsUntilTerminatorSucceeds,
 			parser:        Digit0[string](),
 			input:         "123abc",
 			wantErr:       false,
@@ -356,7 +356,7 @@ func TestDigit0(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing an empty input should succeed",
+			name:          caseParsingAnEmptyInputSucceeds,
 			parser:        Digit0[string](),
 			input:         "",
 			wantErr:       false,
@@ -431,7 +431,7 @@ func TestDigit1(t *testing.T) {
 			wantRemaining: "",
 		},
 		{
-			name:          "parsing digit chars until terminating char should succeed",
+			name:          caseDigitsUntilTerminatorSucceeds,
 			parser:        Digit1[string](),
 			input:         "123abc",
 			wantErr:       false,
@@ -439,7 +439,7 @@ func TestDigit1(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing an empty input should fail",
+			name:          caseParsingAnEmptyInputFails,
 			parser:        Digit1[string](),
 			input:         "",
 			wantErr:       true,
@@ -530,7 +530,7 @@ func TestHexDigit0(t *testing.T) {
 			wantRemaining: "z",
 		},
 		{
-			name:          "parsing an empty input should succeed",
+			name:          caseParsingAnEmptyInputSucceeds,
 			parser:        HexDigit0[string](),
 			input:         "",
 			wantErr:       false,
@@ -613,7 +613,7 @@ func TestHexDigit1(t *testing.T) {
 			wantRemaining: "ghi",
 		},
 		{
-			name:          "parsing an empty input should fail",
+			name:          caseParsingAnEmptyInputFails,
 			parser:        HexDigit1[string](),
 			input:         "",
 			wantErr:       true,
@@ -728,7 +728,7 @@ func TestWhitespace0(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing an empty input should succeed",
+			name:          caseParsingAnEmptyInputSucceeds,
 			parser:        Whitespace0[string](),
 			input:         "",
 			wantErr:       false,
@@ -853,7 +853,7 @@ func TestWhitespace1(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing an empty input should fail",
+			name:          caseParsingAnEmptyInputFails,
 			parser:        Whitespace1[string](),
 			input:         "",
 			wantErr:       true,
@@ -979,7 +979,7 @@ func TestAlphanumeric0(t *testing.T) {
 			wantRemaining: "$%^",
 		},
 		{
-			name:          "parsing digit chars until terminating char should succeed",
+			name:          caseDigitsUntilTerminatorSucceeds,
 			parser:        Alphanumeric0[string](),
 			input:         "123$%^",
 			wantErr:       false,
@@ -995,7 +995,7 @@ func TestAlphanumeric0(t *testing.T) {
 			wantRemaining: "$%^",
 		},
 		{
-			name:          "parsing an empty input should succeed",
+			name:          caseParsingAnEmptyInputSucceeds,
 			parser:        Alphanumeric0[string](),
 			input:         "",
 			wantErr:       false,
@@ -1102,7 +1102,7 @@ func TestAlphanumeric1(t *testing.T) {
 			wantRemaining: "$%^",
 		},
 		{
-			name:          "parsing digit chars until terminating char should succeed",
+			name:          caseDigitsUntilTerminatorSucceeds,
 			parser:        Alphanumeric1[string](),
 			input:         "123$%^",
 			wantErr:       false,
@@ -1118,7 +1118,7 @@ func TestAlphanumeric1(t *testing.T) {
 			wantRemaining: "$%^",
 		},
 		{
-			name:          "parsing an empty input should fail",
+			name:          caseParsingAnEmptyInputFails,
 			parser:        Alphanumeric1[string](),
 			input:         "",
 			wantErr:       true,
@@ -1201,7 +1201,7 @@ func TestLF(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        LF[string](),
 			input:         "",
 			wantErr:       true,
@@ -1284,7 +1284,7 @@ func TestCR(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        CR[string](),
 			input:         "",
 			wantErr:       true,
@@ -1367,7 +1367,7 @@ func TestCRLF(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        CRLF[string](),
 			input:         "",
 			wantErr:       true,
@@ -1458,7 +1458,7 @@ func TestOneOf(t *testing.T) {
 			wantRemaining: "b",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        OneOf[string]('a', '1', '+'),
 			input:         "",
 			wantErr:       true,
@@ -1600,7 +1600,7 @@ func TestSpace(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        Space[string](),
 			input:         "",
 			wantErr:       true,
@@ -1683,7 +1683,7 @@ func TestTab(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing empty input should fail",
+			name:          caseParsingEmptyInputFails,
 			parser:        Tab[string](),
 			input:         "",
 			wantErr:       true,
@@ -1758,7 +1758,7 @@ func TestInt64(t *testing.T) {
 			wantRemaining: "",
 		},
 		{
-			name:          "parsing negative integer should succeed",
+			name:          caseNegativeIntegerSucceeds,
 			parser:        Int64[string](),
 			input:         "-123",
 			wantErr:       false,
@@ -1774,7 +1774,7 @@ func TestInt64(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing negative integer should succeed",
+			name:          caseNegativeIntegerSucceeds,
 			parser:        Int64[string](),
 			input:         "-123abc",
 			wantErr:       false,
@@ -1849,7 +1849,7 @@ func TestInt8(t *testing.T) {
 			wantRemaining: "",
 		},
 		{
-			name:          "parsing negative integer should succeed",
+			name:          caseNegativeIntegerSucceeds,
 			parser:        Int8[string](),
 			input:         "-123",
 			wantErr:       false,
@@ -1865,7 +1865,7 @@ func TestInt8(t *testing.T) {
 			wantRemaining: "abc",
 		},
 		{
-			name:          "parsing negative integer should succeed",
+			name:          caseNegativeIntegerSucceeds,
 			parser:        Int8[string](),
 			input:         "-123abc",
 			wantErr:       false,

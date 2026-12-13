@@ -106,7 +106,7 @@ func TestTakeUntil(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "abc123",
 			args: args{
 				p: TakeUntil(Digit1[string]()),
@@ -136,7 +136,7 @@ func TestTakeUntil(t *testing.T) {
 			wantRemaining: "abcdef",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: TakeUntil(Digit1[string]()),
@@ -222,7 +222,7 @@ func TestTakeWhileMN(t *testing.T) {
 			wantRemaining: "",
 		},
 		{
-			name:  "parsing empty input should fail",
+			name:  caseParsingEmptyInputFails,
 			input: "",
 			args: args{
 				p: TakeWhileMN[string](3, 6, IsAlpha),
@@ -330,7 +330,7 @@ func TestTakeWhileOneOf(t *testing.T) {
 		wantRemaining string
 	}{
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "abc123",
 			args: args{
 				p: TakeWhileOneOf[string]('a', 'b', 'c'),
@@ -350,7 +350,7 @@ func TestTakeWhileOneOf(t *testing.T) {
 			wantRemaining: "123",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: TakeWhileOneOf[string]('a', 'b', 'c'),

@@ -31,7 +31,7 @@ func TestAlternative(t *testing.T) {
 			wantRemaining: "",
 		},
 		{
-			name:  "matching parser should succeed",
+			name:  caseMatchingParserSucceeds,
 			input: "1",
 			args: args{
 				p: Alternative(Digit1[string](), Alpha0[string]()),
@@ -51,7 +51,7 @@ func TestAlternative(t *testing.T) {
 			wantRemaining: "$%^*",
 		},
 		{
-			name:  "empty input should fail",
+			name:  caseEmptyInputFails,
 			input: "",
 			args: args{
 				p: Alternative(Digit1[string](), Alpha1[string]()),
