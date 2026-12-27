@@ -1,6 +1,7 @@
 package gomme
 
 import (
+	"errors"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -83,6 +84,20 @@ func TestAlternative(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestAlternativeStopsOnFatalError(t *testing.T) {
+	t.Parallel()
+
+	fatal := &Error[string]{Input: "bc", Err: errors.New("invalid token")}
+	fail := func(string) Result[string, string] {
+		return Failure[string, string](fatal, "bc")
+	}
+
+	// The first parser misses, but the third would succeed if tried.
+	result := Alternative(Digit1[string](), fail, Alpha1[string]())("abc")
+	assert.Same(t, fatal, result.Err)
+	assert.Equal(t, "bc", result.Remaining)
 }
 
 func BenchmarkAlternative(b *testing.B) {
